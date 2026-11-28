@@ -1,169 +1,107 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=.86in,top=.72in,bottom=.78in]{geometry}
-\usepackage{amsmath,booktabs,graphicx}
-\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
-\hypersetup{pdftitle={Testing a proposed CMB temperature distribution against the COBE/FIRAS spectrum},pdfauthor={Tom Maciejewski}}
+\usepackage[letterpaper,left=.91in,right=.91in,top=.68in,bottom=.70in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,xcolor}
+\definecolor{linkink}{HTML}{205870}
+\usepackage[colorlinks=true,urlcolor=linkink,citecolor=linkink,linkcolor=linkink]{hyperref}
+\hypersetup{pdftitle={Testing a proposed temperature spread in the cosmic microwave background},pdfauthor={Tom Maciejewski}}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt plus 1pt}
-\newcommand{\chis}{\ensuremath{\chi^2}}
+\setlength{\parskip}{4pt}
+\raggedbottom
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Testing a proposed CMB temperature distribution\\[2pt]
-against the COBE/FIRAS spectrum\par}
-\vspace{6pt}
+{\LARGE\bfseries Testing a proposed temperature spread\\[2pt]
+in the cosmic microwave background\par}
+\vspace{5pt}
 {\large Tom Maciejewski\par}
-\vspace{3pt}
-{\normalsize Preprint \(\,\cdot\,\) 28 November 2026}
+{\small Preprint v1.1 \(\,\cdot\,\) 28 November 2026}
 \end{center}
 
-\textbf{Abstract.} Konar, Bose and Paul inferred a temperature distribution of rms width
-0.195 K from the cosmic microwave background (CMB) spectrum and interpreted the width
-as mixing of blackbody radiation. We integrate their published temperature density against
-Planck's law and compare it with the 43-channel COBE/FIRAS monopole. We allow the
-mean temperature and a Galactic foreground amplitude to adjust. On the 38 channels
-outside the five used in their inversion, the proposed width gives \(\chi^2=371{,}205\),
-compared with \(43.93\) for a single temperature. The discrepancy survives a fitted
-foreground tilt, dust corrections and a frequency-independent gain. An uncertainty in an estimated
-temperature would have a different interpretation and would require its own uncertainty analysis.
+\textbf{Abstract.}
+We test a published calculation of the temperature spread in the cosmic microwave
+background. From the sky-averaged brightness at five wavelengths, Konar, Bose and
+Paul inferred a mixture of temperatures with a standard deviation of 0.195 K.
+We used their mixture to predict the brightness at 38 other wavelengths measured
+by the COBE satellite. At 1.835 mm the prediction is 0.71\% too faint, about
+150 times the quoted measurement error, even after fitting the mean temperature
+and the contribution from our Galaxy. A single blackbody at 2.725 K fits the
+same measurements. The measured spectrum therefore rules out the physical
+temperature mixture inferred in that calculation.
 
-\section*{A test visible in the original table}
-The inversion in Ref.~[1] uses four triplets drawn from five wavelengths. The authors
-then compare their reconstructed intensity with other observations. At
-\(1835\,\mu{\rm m}\), outside those triplets, their Table~3 gives an observed intensity
-of \(3.41\) and a reconstructed value of \(3.297\), in units of
-\(10^{-10}\,{\rm W\,m^{-2}\,\mu m^{-1}\,sr^{-1}}\).
-The difference is \(0.113\). The table gives uncertainties of \(0.0001604\) for the
-observation and \(0.0065\) for the reconstruction. Even allowing for the rounding
-of the observation, the tabulated errors are small compared with the difference.
-The authors infer a distortion from the discrepancy between reconstruction and data.
-A distortion measurement requires a comparison with the residuals of a fitted
-blackbody. We make both comparisons on the released spectrum.
+\section*{What would a spread in temperature look like?}
+COBE's Far Infrared Absolute Spectrophotometer (FIRAS) compared microwave radiation
+from the sky with an onboard blackbody reference [1]. A blackbody's temperature determines
+its brightness at every frequency. Warmer material contributes disproportionately at
+high frequencies, so mixing warmer and cooler radiation changes the shape of the
+spectrum even if its mean temperature stays the same [2].
 
-\section*{Forward model and measurements}
-For \(1\leq T\leq 6\) K, let \(u=(T/{\rm K}-1)/5\). The published distribution has
-density proportional to
-\[
- p(T)\ \propto\ \tfrac14\sum_{i=1}^{4} k_{1i}\exp(-k_{2i}u^2)
-                          \sinh(k_{3i}^{\,2}u).
-\]
-We use the printed coefficients in Table~2 of Ref.~[1]. Its Eq.~(15) gives a
-normalization coefficient of 0.982. With the rounded parameters the density
-integrates to \(0.998709\). Normalizing to unit integral yields mean
-\(\mu=2.686022\) K and standard deviation \(\sigma=0.195111\) K. Direct integration
-with the printed normalization gives \(3.296\) at \(1835\,\mu{\rm m}\) in the units above.
+Konar, Bose and Paul used four overlapping triplets drawn from five wavelengths [3].
+Their 0.195 K is the standard deviation of the inferred temperatures. If this is a
+physical spread, its imprint should be visible at wavelengths outside those five.
 
-For each channel we evaluate
-\[
- I_\nu(m,s)=\int p(T)\,B_\nu\bigl(m+s(T-\mu)\bigr)\,dT .
-\]
-The adjustable mean \(m\) allows the whole distribution to shift. At \(s=1\)
-the published width and shape are preserved. At \(s=0\) the result is a single Planck
-spectrum. This integral assumes an incoherent sum of intensities with frequency-independent
-weights, as in Eq.~(2) of Ref.~[1]. The 43 sky-averaged residuals, statistical errors
-and Galactic foreground template are from NASA's FIRAS monopole table [2,3].
+{\centering\includegraphics[width=.92\linewidth]{../research/firas-mixtures/inversion-residuals.pdf}\par}
+{\small\textbf{Figure 1.} Both fits follow the overall brightness curve (top).
+Dividing data minus fit by each channel's quoted error reveals the difference (bottom).
+Circles show the mixture and crosses show a single temperature.
+At \(+100\), a model is too faint by 100 quoted errors.}
 
 \newpage
-\section*{Shape of the discrepancy}
-For channel \(i\) we subtract \(I_{\nu_i}(m,s)-B_{\nu_i}(2.725\,{\rm K})\) and a fitted
-multiple of the Galactic template from the released residual. All intensities in the fit
-are in kJy/sr. If \(e_i\) is the tabulated error and \(q_k\) is the correlation sequence
-from section 3.3 of Ref.~[2], the statistic is
-\(\chi^2=r^{\mathsf T}C^{-1}r\) with
-\(C_{ij}=e_i e_j q_{|i-j|}\). For a subset we select its rows and columns
-\emph{before} inverting the covariance. We refit nuisance parameters separately for
-each listed comparison.
+\section*{How large is the discrepancy?}
+At 1.835 mm, near the peak in brightness per unit frequency, FIRAS measured
+\(383.48\) MJy/sr with a quoted error of \(0.018\) MJy/sr, or \(0.0047\%\) [4].
+The original paper also tabulates this wavelength, which lies outside its five inputs.
+The first row below gives the measured brightness minus each model's prediction.
+Both fits use the same 38 frequencies, the same errors and the same two adjustable
+quantities, the mean temperature and the amplitude of emission from our Galaxy.
+The single-temperature fit is within one quoted error at 26 of the 38 wavelengths.
 
-\begin{center}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Channels and nuisance parameters & Channels & Single \(T\) & Published width\\
-\midrule
-Full spectrum, Galactic amplitude & 43 & 49.77 & 416,717\\
-Full spectrum, amplitude and tilt & 43 & 49.76 & 140,595\\
-Outside input wavelengths, amplitude & 38 & 43.93 & 371,205\\
-Outside input wavelengths, amplitude, tilt and gain & 38 & 43.81 & 16,395\\
-Same, with two dust corrections & 38 & 41.02 & 14,439\\
-\bottomrule
-\end{tabular}
-\end{center}
-The last two columns give \(\chi^2\). The first and third rows fit two parameters
-including \(m\), leaving 41 and 36 nominal degrees of freedom. The tilt adds the
-template \(g_i\log[\tilde\nu_i/(10\,{\rm cm}^{-1})]\), where \(g_i\) is the Galactic
-template and \(\tilde\nu_i\) the wavenumber. Gain is a free multiplier on the
-candidate sky spectrum. The omitted channels are \(4.08,\ 6.81,\ 8.17,\ 9.53\)
-and \(10.89\ {\rm cm}^{-1}\). Other channels from the same instrument share
-calibration and spectral correlations with them.
+{\centering\small
+\begin{tabular}{@{}lrr@{}}\toprule
+& Single temperature & Proposed mixture\\ \midrule
+Brightness difference at 1.835 mm (MJy/sr) & \(-0.007\) & \(+2.732\)\\
+Median absolute difference in quoted channel errors & 0.71 & 104\\
+\(\chi^2\) for all 38 frequencies & 43.93 & 371,205\\ \bottomrule
+\end{tabular}\par}
 
-The released residuals have already undergone foreground removal. Fixsen et al.\ used
-a modified blackbody \(d_\nu=\nu^2 B_\nu(T_d)\) with fitted \(T_d\simeq9\) K for their
-Table~4. The last row lets \(d_\nu\) and \(T_d\,\partial d_\nu/\partial T_d\) at 9 K enter
-with free signed coefficients. This tests the two local directions of their dust fit.
+To calculate \(\chi^2\) we account for the frequency correlations and sum the squared
+discrepancies in units of noise. For an independent
+measurement, a miss of 100 errors contributes \(100^2=10{,}000\). There are 36 nominal
+degrees of freedom here (38 measurements minus two fitted quantities), so a value
+around 36 is expected for a model consistent with the quoted noise. Ignoring frequency
+correlations and refitting gives 41.35 for a single temperature and 412,048 for the mixture.
 
-\begin{center}
-\includegraphics[width=.87\linewidth]{../research/firas-mixtures/inversion-residuals.pdf}
-\end{center}
-\textbf{Figure 1.} FIRAS intensity minus each prediction after adjusting the mean
-temperature and Galactic amplitude on all 43 channels. Vertical bars show one tabulated
-standard error per channel. The panels use different vertical scales so that both
-the broad discrepancy and the measured fluctuations are visible.
+\section*{Calculation and checks}
+We averaged the four temperature curves from Table 2 of Ref.~[3] as specified in its
+Eq.~(14) and normalized the density \(p(T)\) over 1--6 K. Its mean is \(\mu=2.6860\) K
+and its standard deviation is 0.1951 K. Shifting its mean to \(m\) gives the spectrum
+\[
+ I_\nu(m)=\int_1^6 p(T)\,B_\nu(T+m-\mu)\,dT ,
+\]
+with \(T\) in kelvin and \(B_\nu\) given by Planck's law. The single-temperature
+prediction is \(B_\nu(m)\). We fit the released brightness differences relative to the
+2.725 K reference, using the quoted errors and frequency correlations [1, section 3.3].
+We removed the five input channels before inverting the covariance. The remaining
+channels share the original instrument and calibration.
 
-\newpage
-\section*{Robustness and interpretation}
-With the original normalization coefficient held at its printed value and the mean and
-foreground refitted, the full-width model gives \(\chi^2=446{,}785\). The distinction
-between literal and unit normalization has little bearing on the physical conclusion.
-Doubling the integration order from 128 to 256 Gauss--Legendre nodes changes the
-full-width statistic by less than 0.001. As a recovery check, we added a translated,
-rescaled distribution of known width 0.07804 K and a known foreground contribution to
-the actual FIRAS residuals. The fit recovered 0.07802 K. A second implementation
-with a different covariance whitening and joint parameter fitting reproduced the
-43-channel and 38-channel comparisons.
+We also allowed a frequency-independent gain, a tilt of the Galactic template, and
+linear corrections to the amplitude and temperature of the 9 K dust spectrum used by
+Fixsen et al.~[1]. With six parameters free, \(\chi^2\) falls to 41.02 for a single
+temperature and 14,439 for the mixture. These are fits to the released spectrum after
+foreground removal. A full recalibration would require the underlying instrument data.
 
-The data also constrain narrower versions of this specific temperature distribution.
-Allowing its width to vary, the interval connected to zero at
-\(\Delta\chi^2\leq 2.71\) reaches an rms of 0.00959 K with a fitted Galactic amplitude,
-or 0.01309 K with a fitted tilt. These figures describe a conditional profile threshold.
-The measurement is sensitive to the foreground model, to the assumed distributional shape,
-and to whether additional distortion terms are allowed. This fit uses the tabulated
-covariance and a foreground template. The FIRAS team's full instrument calibration
-and foreground analysis carry additional uncertainties [2].
+The 2021 paper also calls its width an uncertainty. Uncertainty about a single
+temperature does not physically mix radiation. Our test addresses the authors' use of
+the width to predict a spectral distortion. Later papers revised the inferred spread
+and the uncertainty on the mean [5,6].
 
-There is a physical explanation for the discrepancy. At small fractional temperature
-dispersion, a mixture of blackbodies gives a temperature shift and a distortion of
-Compton \(y\) shape with \(y_{\rm mix}\simeq \sigma^2/(2\mu^2)\) [4]. The reconstructed
-moments give \(2.64\times10^{-3}\). The FIRAS team reported
-\(\lvert y\rvert<1.5\times10^{-5}\) at 95\% confidence [2]. Because the fractional
-width here is about seven percent, all the fit results above use the exact Planck integral.
-Additional spectral components tuned to cancel the distortion would constitute a
-different emission model.
+{\small \textbf{Reproduction.} The accompanying archive contains the data, figure code and two implementations of the fits.}
 
-Ref.~[1] calls the width both an uncertainty and a physical spread capable of producing
-distortions. Only the second interpretation entails the forward prediction tested here.
-Dhal and Paul later discussed the earlier distortion estimates and obtained a much
-narrower monopole spread with a different inversion [5]. Our comparison tests
-the exact 2021 spectrum on channels outside its input triplets. A subsequent paper
-reports uncertainty on an ensemble-averaged mean [6]. Assessing the
-coverage of such an estimator would require repeated observations or simulations.
-The FIRAS monopole constrains the spectrum arriving today. It cannot by itself date
-the photons or distinguish processes that produced the same thermal spectrum.
-
-\section*{References}
-\small
-[1] K. Konar, K. Bose and R. K. Paul, \emph{Revisiting cosmic microwave background radiation using blackbody radiation inversion}, Scientific Reports 11, 1008 (2021).
-\href{https://doi.org/10.1038/s41598-020-80195-3}{doi:10.1038/s41598-020-80195-3}.
-
-[2] D. J. Fixsen et al., \emph{The Cosmic Microwave Background Spectrum from the Full COBE FIRAS Data Set}, ApJ 473, 576 (1996).
-\href{https://doi.org/10.1086/178173}{doi:10.1086/178173}.
-
-[3] NASA LAMBDA, \emph{FIRAS CMB Monopole Spectrum}, May 2005 release.
-\href{https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html}{Data and column definitions}.
-
-[4] R. Khatri, R. A. Sunyaev and J. Chluba, \emph{Mixing of blackbodies}, A\&A 543, A136 (2012).
-\href{https://doi.org/10.1051/0004-6361/201219590}{doi:10.1051/0004-6361/201219590}.
-
-[5] S. Dhal and R. K. Paul, \emph{Investigation on CMB monopole and dipole using blackbody radiation inversion}, Scientific Reports 13, 3316 (2023).
-\href{https://doi.org/10.1038/s41598-023-30414-4}{doi:10.1038/s41598-023-30414-4}.
-
-[6] A. Pushp et al., \emph{Investigation on mean temperature fluctuation of the cosmic microwave background using blackbody radiation inversion}, Experimental Astronomy 62, 18 (2026).
-\href{https://doi.org/10.1007/s10686-026-10078-4}{doi:10.1007/s10686-026-10078-4}.
+{\small
+\textbf{References}\par
+\setlength{\parskip}{2pt}
+[1] Fixsen et al., \href{https://doi.org/10.1086/178173}{ApJ 473, 576 (1996)}. \quad
+[2] Khatri, Sunyaev \& Chluba, \href{https://doi.org/10.1051/0004-6361/201219590}{A\&A 543, A136 (2012)}.\par
+[3] Konar, Bose \& Paul, \href{https://doi.org/10.1038/s41598-020-80195-3}{Sci.\ Rep.\ 11, 1008 (2021)}. \quad
+[4] NASA LAMBDA, \href{https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html}{FIRAS monopole spectrum}.\par
+[5] Dhal \& Paul, \href{https://doi.org/10.1038/s41598-023-30414-4}{Sci.\ Rep.\ 13, 3316 (2023)}. \quad
+[6] Pushp et al., \href{https://doi.org/10.1007/s10686-026-10078-4}{Exp.\ Astron.\ 62, 18 (2026)}.\par}
 \end{document}

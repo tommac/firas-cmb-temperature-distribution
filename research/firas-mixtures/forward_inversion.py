@@ -33,9 +33,11 @@ def published_distribution(order):
 
 
 class ForwardFit:
-    def __init__(self, table, mask, order=128, tilt=False, gray=False, dust=False):
+    def __init__(self, table, mask, order=128, tilt=False, gray=False, dust=False,
+                 diagonal=False):
         wave, _, residual, error, galaxy = table.T
-        covariance = toeplitz(CORRELATION) * np.outer(error, error)
+        covariance = (np.diag(error**2) if diagonal else
+                      toeplitz(CORRELATION) * np.outer(error, error))
         self.chol = cholesky(covariance[np.ix_(mask, mask)], lower=True)
         self.frequency = wave[mask] * 100 * c
         self.reference = planck(self.frequency, TREF)
@@ -93,24 +95,60 @@ def compare(model, label):
     return chi0, chi1
 
 
-def plot(path, model, table):
-    import matplotlib.pyplot as plt
-
-    wave, _, _, errors, _ = table.T
-    fig, panels = plt.subplots(2, 1, sharex=True, figsize=(6.55, 3.65))
-    for panel, scale, title in zip(panels, (1, 0), (
-            "Published temperature spread, refitted mean", "Single temperature, refitted mean")):
+def channel_comparison(model, rows):
+    """Report physically measured channel errors as well as the correlated fit statistic."""
+    wave, sky_mjy, _, error, _ = rows.T
+    peak = np.flatnonzero(wave == 5.45).item()  # 1835 micrometres in Konar et al. Table 3
+    print("At 1.835 mm: quoted channel error (kJy/sr, percent of tabulated brightness)",
+          f"{error[peak]:.1f}, {100*error[peak]/(1000*sky_mjy[peak]):.6f}")
+    residuals = []
+    for scale, name in [(0, "Single temperature"), (1, "Published temperature spread")]:
         _, center = model.profile(scale)
         _, residual, _ = model.residuals(center, scale)
-        panel.axhline(0, color="0.55", linewidth=.7)
-        panel.errorbar(wave, residual, yerr=errors, fmt=".", color="#104875",
-                       markersize=4, elinewidth=.8)
-        panel.set_title(title, loc="left", fontsize=10)
-        panel.set_ylabel("Data − fit\n(kJy/sr)", fontsize=9)
+        residuals.append(residual)
+        print(f"{name}: data minus fit at 1.835 mm {residual[peak]:.3f} kJy/sr, "
+              f"{100*residual[peak]/(1000*sky_mjy[peak]):.6f}% of brightness, "
+              f"{residual[peak]/error[peak]:.3f} marginal errors; across all 38 median "
+              f"absolute residual/error {np.median(abs(residual)/error):.4f}; "
+              f"{np.count_nonzero(abs(residual) <= error)} within one quoted error")
+    return residuals
+
+
+def plot(path, model, rows, residuals):
+    import matplotlib.pyplot as plt
+
+    freq = model.frequency / 1e9
+    # Use the same reference and residual as the fit. The released absolute
+    # column is rounded and has different units than the residual column.
+    sky = (model.reference + model.data) / 1000
+    error = rows[:, 3]
+    single, mixture = residuals
+    i = np.flatnonzero(rows[:, 0] == 5.45).item()
+    blue, rust = "#215A74", "#A64020"
+    fig, (top, lower) = plt.subplots(2, 1, sharex=True, figsize=(6.55, 3.62),
+                                     gridspec_kw={"hspace": .26})
+    top.plot(freq, sky - single/1000, color=blue, lw=1.5, label="Single temperature")
+    top.plot(freq, sky - mixture/1000, color=rust, ls="--", lw=1.3, label="Proposed mixture")
+    top.scatter(freq, sky, color="#202020", s=9, zorder=3, label="COBE/FIRAS")
+    top.set_ylabel("Sky brightness\n(MJy/sr)")
+    top.set_yticks([0, 100, 200, 300, 400])
+    top.set_ylim(-12, 423)
+    top.legend(loc="upper right", frameon=False, fontsize=8, borderaxespad=.15)
+    lower.axhline(0, color="0.67", lw=.7)
+    lower.plot(freq, mixture/error, "o", color=rust, markersize=3.4)
+    lower.plot(freq, single/error, "x", color=blue, markersize=3.8, markeredgewidth=.9)
+    lower.annotate("1.835 mm", (freq[i], mixture[i]/error[i]), xytext=(255, 172),
+                   arrowprops={"arrowstyle": "-", "color": rust, "lw": .7},
+                   fontsize=8, ha="center", va="center", color=rust)
+    lower.set_ylabel("Data − fit\n(channel errors)")
+    lower.set_yticks([-150, -75, 0, 75, 150])
+    lower.set_ylim(-185, 205)
+    lower.set_xlabel("Frequency (GHz)")
+    for panel in (top, lower):
         panel.spines[["top", "right"]].set_visible(False)
         panel.tick_params(labelsize=8)
-    panels[-1].set_xlabel("Wavenumber (cm⁻¹)", fontsize=9)
-    fig.tight_layout()
+        panel.set_xlim(52, 660)
+    fig.subplots_adjust(top=.96, bottom=.14, left=.15, right=.985)
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
 
@@ -139,7 +177,10 @@ def main():
     print("Literal normalization, adjustable mean:", base.profile(1, literal=True))
     higher_order = ForwardFit(table, all_channels, order=256)
     assert abs(chi1 - higher_order.profile(1)[0]) < 1e-3
-    compare(ForwardFit(table, unused), "38 unused channels, Galaxy")
+    outside_inputs = ForwardFit(table, unused)
+    compare(outside_inputs, "38 unused channels, Galaxy")
+    residuals = channel_comparison(outside_inputs, table[unused])
+    compare(ForwardFit(table, unused, diagonal=True), "38 unused channels, diagonal errors")
     compare(ForwardFit(table, all_channels, tilt=True), "43 channels, Galaxy and tilt")
     compare(ForwardFit(table, unused, tilt=True, gray=True), "38 unused channels, Galaxy, tilt, gray")
     for label, mask in [("all 43", all_channels), ("unused 38", unused)]:
@@ -175,7 +216,7 @@ def main():
                        grid[admitted[-1]], grid[admitted[-1]+1])
         print(f"Profile threshold, {label}: rms <= {upper*model.std:.7f} K")
     if args.plot:
-        plot(args.plot, base, table)
+        plot(args.plot, outside_inputs, table[unused], residuals)
 
 
 if __name__ == "__main__":

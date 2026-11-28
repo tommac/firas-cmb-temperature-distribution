@@ -46,6 +46,21 @@ def verify(mask, full_width, expected):
     print(f"{sum(mask)} channels, published width={full_width}, chi2={statistic:.5f}")
     if not result.success or abs(statistic - expected) > 0.02:
         raise AssertionError(f"Fit disagrees with manuscript value {expected}")
+    if len(indices) == 38:
+        # Invert the whitening transformation to check the quantities printed
+        # in the abstract and Table 1 in the original channel units.
+        channel_residual = -np.linalg.solve(whitener, result.fun)
+        errors = error[mask]
+        row = np.flatnonzero(wave[mask] == 5.45).item()
+        expected_example = 2732.367 if full_width else -6.944
+        expected_median = 104.2778 if full_width else 0.7082
+        assert abs(channel_residual[row] - expected_example) < 0.02
+        assert abs(np.median(abs(channel_residual)/errors) - expected_median) < .001
+        assert sum(abs(channel_residual) <= errors) == (0 if full_width else 26)
+        sky_mjy = np.loadtxt(DATA)[mask, 1][row]
+        if full_width:
+            assert round(100 * channel_residual[row] / (1000 * sky_mjy), 2) == 0.71
+        assert round(100 * errors[row] / (1000 * sky_mjy), 4) == 0.0047
 
 
 if __name__ == "__main__":
