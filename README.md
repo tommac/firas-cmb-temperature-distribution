@@ -1,11 +1,14 @@
-# Testing a proposed temperature spread in the cosmic microwave background
+# Reported temperature spreads in the cosmic microwave background are not in the COBE/FIRAS data
 
 **Tom Maciejewski** · Preprint v1.1 · 28 November 2026
 
-[Read the two-page paper (PDF)](output/pdf/firas-inversion.pdf)
+[Read the paper (PDF)](output/pdf/firas-inversion.pdf)
 
-Konar, Bose and Paul inferred a temperature spread of 0.195 K from microwave brightness measurements at five wavelengths. This paper uses their distribution to predict the brightness at the other 38 wavelengths measured by COBE/FIRAS. Near the peak of the spectrum, the predicted brightness is 0.71% too low. The published channel uncertainty there is 0.0047%. A single blackbody at 2.725 K fits the same measurements.
+Konar, Bose and Paul (2021) inverted COBE/FIRAS intensities at five wavelengths. They reported a 0.195 K spread in the temperature of the cosmic microwave background, which they read as a mixture of blackbodies. Dhal and Paul (2023) repeated the method and reported 0.018 K. This paper tests both.
 
-The paper shows the measurements and the fitted spectra on a common scale, then shows the discrepancies in units of the quoted error at each frequency. Both fits use the same 38 measurements, covariance and two adjustable parameters. The full comparison gives χ² of 43.93 for a single temperature and 371,205 for the proposed physical spread.
+1. **The data exclude the 2021 mixture.** At the 38 FIRAS wavelengths not used in the inversion, the mixture predicts 0.71% too little radiation near the spectral peak, where the quoted error is 0.0047%. Its χ² is 371,205, against 43.93 for a single 2.725 K blackbody.
+2. **The 2021 inversion does not produce the width.** The published solutions predict 0.8–2.1% less than the paper's own input intensities. Solved exactly, the same equations give zero width for an exact blackbody. From the printed inputs or from the FIRAS data they give either no real solution or widths that differ from triplet to triplet.
+3. **The 2023 follow-up fails the same tests.** Its y and μ exceed the limits it cites. Its tabulated reconstruction misses the data by up to 147 errors. Its equations do not give 0.018 K, and its triplets cannot resolve spreads below about 0.1 K.
+4. **FIRAS allows only a small physical spread.** A narrow spread of temperatures must be below 0.010–0.015 K at 95% confidence, depending on how foregrounds and systematic errors are treated.
 
-[Manuscript source](paper/firas-inversion.tex) · [Archived data, figure and reproduction instructions](research/firas-mixtures/README.md) · [Original study](https://doi.org/10.1038/s41598-020-80195-3) · [NASA FIRAS release](https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html)
+[Manuscript source](paper/firas-inversion.tex) · [Archived data, scripts and reproduction instructions](research/firas-mixtures/README.md) · [2021 study](https://doi.org/10.1038/s41598-020-80195-3) · [2023 study](https://doi.org/10.1038/s41598-023-30414-4) · [NASA FIRAS release](https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html)

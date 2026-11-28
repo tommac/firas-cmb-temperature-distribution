@@ -3,29 +3,38 @@
 \usepackage{amsmath,booktabs,graphicx,xcolor}
 \definecolor{linkink}{HTML}{205870}
 \usepackage[colorlinks=true,urlcolor=linkink,citecolor=linkink,linkcolor=linkink]{hyperref}
-\hypersetup{pdftitle={Testing a proposed temperature spread in the cosmic microwave background},pdfauthor={Tom Maciejewski}}
+\hypersetup{pdftitle={Reported temperature spreads in the cosmic microwave background are not in the COBE/FIRAS data},pdfauthor={Tom Maciejewski}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
 \raggedbottom
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Testing a proposed temperature spread\\[2pt]
-in the cosmic microwave background\par}
+{\Large\bfseries Reported temperature spreads in the cosmic\\[2pt]
+microwave background are not in the COBE/FIRAS data\par}
 \vspace{5pt}
 {\large Tom Maciejewski\par}
 {\small Preprint v1.1 \(\,\cdot\,\) 28 November 2026}
 \end{center}
 
 \textbf{Abstract.}
-We test a published calculation of the temperature spread in the cosmic microwave
-background. From the sky-averaged brightness at five wavelengths, Konar, Bose and
-Paul inferred a mixture of temperatures with a standard deviation of 0.195 K.
-We used their mixture to predict the brightness at 38 other wavelengths measured
-by the COBE satellite. At 1.835 mm the prediction is 0.71\% too faint, about
-150 times the quoted measurement error, even after fitting the mean temperature
-and the contribution from our Galaxy. A single blackbody at 2.725 K fits the
-same measurements. The measured spectrum therefore rules out the physical
-temperature mixture inferred in that calculation.
+The cosmic microwave background is the heat left over from the early universe. NASA's
+COBE satellite measured its spectrum at 43 frequencies, with errors as small as 0.005\% of
+the brightness, and a single temperature of 2.725 K fits it. In 2021, Konar, Bose and Paul
+used five of those frequencies to infer a spread of temperatures with a standard deviation
+of 0.195 K. They interpreted it as radiation mixed from different temperatures. A mixture
+changes the shape of the spectrum, and adjusting the mean temperature cannot hide it. At
+the 38 frequencies their calculation did not use, the proposed mixture misses the data by
+a median of 104 measurement errors, against 0.7 for a single temperature (\(\chi^2\) of
+371,205 against 43.93). The published calculation also fails to reproduce its own result.
+Its solutions miss its own input intensities by 0.8--2.1\%. Solved exactly, the same
+equations give no spread for an exact blackbody, and they do not give the published spread
+from the published inputs or from the COBE data. A 2023 follow-up in the same journal
+reports a spread of 0.018 K. Its equations do not give that spread either, its method
+cannot resolve spreads below about 0.1 K, and the distortions it derives exceed the limits
+it cites. The full COBE spectrum limits a narrow spread of temperatures to below
+0.010--0.015 K at 95\% confidence, depending on how foregrounds and systematic errors are
+treated. That is too small for a three-frequency calculation to resolve.
 
 \section*{What would a spread in temperature look like?}
 COBE's Far Infrared Absolute Spectrophotometer (FIRAS) compared microwave radiation
@@ -35,25 +44,33 @@ high frequencies, so mixing warmer and cooler radiation changes the shape of the
 spectrum even if its mean temperature stays the same [2].
 
 Konar, Bose and Paul used four overlapping triplets drawn from five wavelengths [3].
-Their 0.195 K is the standard deviation of the inferred temperatures. If this is a
-physical spread, its imprint should be visible at wavelengths outside those five.
+They read the 0.195 K standard deviation of the inferred temperatures as
+``multiple blackbodies with different temperatures'' [3]. For a narrow distribution with
+standard deviation \(\sigma\), such mixing gives a blackbody at a shifted temperature plus a
+Compton \(y\) distortion with \(y\simeq\tfrac12(\sigma/T)^2\) [2]. The authors
+use this formula and obtain \(y\approx10^{-3}\) [3] (\(2.6\times10^{-3}\) for 0.195 K at
+2.7 K), more than 170 times the FIRAS 95\% upper limit \(|y|<1.5\times10^{-5}\) [1]. We
+test the mixture directly with the exact Planck integral at wavelengths the original
+inversion did not use. We then ask whether the inversion produces the width at all.
 
-{\centering\includegraphics[width=.92\linewidth]{../research/firas-mixtures/inversion-residuals.pdf}\par}
+\begin{figure}[t]
+{\centering\includegraphics[width=.84\linewidth]{../research/firas-mixtures/inversion-residuals.pdf}\par}
 {\small\textbf{Figure 1.} Both fits follow the overall brightness curve (top).
 Dividing data minus fit by each channel's quoted error reveals the difference (bottom).
 Circles show the mixture and crosses show a single temperature.
-At \(+100\), a model is too faint by 100 quoted errors.}
+At \(+100\), a model is too faint by 100 quoted errors.\par}
+\end{figure}
 
-\newpage
 \section*{How large is the discrepancy?}
 At 1.835 mm, near the peak in brightness per unit frequency, FIRAS measured
 \(383.48\) MJy/sr with a quoted error of \(0.018\) MJy/sr, or \(0.0047\%\) [4].
 The original paper also tabulates this wavelength, which lies outside its five inputs.
-The first row below gives the measured brightness minus each model's prediction.
+Table 1 gives the measured brightness minus each model's prediction.
 Both fits use the same 38 frequencies, the same errors and the same two adjustable
 quantities, the mean temperature and the amplitude of emission from our Galaxy.
 The single-temperature fit is within one quoted error at 26 of the 38 wavelengths.
 
+\begin{table}[htbp]
 {\centering\small
 \begin{tabular}{@{}lrr@{}}\toprule
 & Single temperature & Proposed mixture\\ \midrule
@@ -61,6 +78,8 @@ Brightness difference at 1.835 mm (MJy/sr) & \(-0.007\) & \(+2.732\)\\
 Median absolute difference in quoted channel errors & 0.71 & 104\\
 \(\chi^2\) for all 38 frequencies & 43.93 & 371,205\\ \bottomrule
 \end{tabular}\par}
+\vspace{3pt}{\small\textbf{Table 1.} Fits to the 38 FIRAS channels not used in the inversion.\par}
+\end{table}
 
 To calculate \(\chi^2\) we account for the frequency correlations and sum the squared
 discrepancies in units of noise. For an independent
@@ -68,6 +87,132 @@ measurement, a miss of 100 errors contributes \(100^2=10{,}000\). There are 36 n
 degrees of freedom here (38 measurements minus two fitted quantities), so a value
 around 36 is expected for a model consistent with the quoted noise. Ignoring frequency
 correlations and refitting gives 41.35 for a single temperature and 412,048 for the mixture.
+
+\section*{Does the inversion produce the published width?}
+Their Eq.~(10) writes the distribution as
+\(\alpha(T)=k_1\,e^{-k_2t^2}\sinh(k_3^2t)\) with \(t=(T-1\,\mathrm{K})/5\,\mathrm{K}\).
+When its centre lies many widths above 1 K, as in every published row, this is a Gaussian
+with standard deviation \(5\,\mathrm{K}/\sqrt{2k_2}\), centred at
+\(1\,\mathrm{K}+5\,\mathrm{K}\times k_3^2/2k_2\). Each row of their Table 2
+solves three equations, one per wavelength, for \(k_1\), \(k_2\) and \(k_3\). The published
+rows have widths of 0.194--0.196 K and centres of 2.676--2.698 K. Their Table 3 lists the
+input intensities. At all nine wavelengths these equal a 2.725 K blackbody rounded to the
+two or three printed figures, a difference of at most 0.18\%. The FIRAS measurements round
+to the same values, so the table does not show which unrounded numbers were used.
+
+Table 2 repeats the calculation. The published parameters do not reproduce their own
+inputs. The predicted intensities are 0.8--2.1\% too low at every wavelength used, 99--563 times the
+quoted FIRAS errors. Neither a coarse integration grid nor rounded physical constants removes
+the difference. The printed precision of \(k_3\) allows a common rescaling of about 0.5\%.
+Refitting \(k_1\) to absorb it still leaves misses of 0.21--0.60\%, more than the 0.18\%
+rounding of the inputs. Solved exactly,
+an exact 2.725 K blackbody gives zero width, so the method does not create a spread
+by itself. The printed inputs give second-order variances of \(-0.0100\), \(-0.0093\),
+\(+0.0095\) and \(+0.0143\) K\(^2\). The first two triplets have no real solution. The other
+two give widths of 0.097 and 0.120 K, centred near 2.71 K. A search from 300 random starting
+points per triplet over the full Eq.~(10) family, including its non-Gaussian shapes, finds
+no other solutions.
+
+The result does not depend on which unrounded inputs were used. The FIRAS intensities at
+the same channels give no real solution for three triplets and 0.021 K for the fourth. For
+any inputs that round to the printed values, the second and third triplets cannot exceed
+0.136 and 0.163 K. The first and fourth can reach the published width only near one extreme
+corner of the rounding intervals. In every case the widths differ from triplet to triplet,
+whereas the four published widths agree to about 1\%.
+
+\begin{table}[t]
+{\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & & & \multicolumn{3}{c}{Exact solution (K), with inputs from} & \\ \cmidrule(lr){4-6}
+Wavelengths & Published & Published fit to & an exact & printed & FIRAS & Spread of \(v\) from\\
+(\(\mu\)m) & width (K) & own inputs (\%) & blackbody & Table 3 & data & FIRAS errors (K\(^2\))\\ \midrule
+1049, 1224, 1468 & 0.195 & \(-1.4\) to \(-1.9\) & 0 & none & none & \(1.3\times10^{-3}\)\\
+918, 1224, 1468  & 0.194 & \(-1.3\) to \(-1.7\) & 0 & none & none & \(0.9\times10^{-3}\)\\
+918, 1468, 2451  & 0.194 & \(-1.5\) to \(-2.1\) & 0 & 0.097 & none & \(0.4\times10^{-3}\)\\
+1049, 1468, 2451 & 0.196 & \(-0.8\) to \(-1.9\) & 0 & 0.120 & 0.021 & \(0.5\times10^{-3}\)\\ \bottomrule
+\end{tabular}\par}
+\vspace{3pt}{\small\textbf{Table 2.} The four triplets of Ref.~[3]. ``None'' means the system has no real
+width, because the second-order variance \(v\) is negative. The last column is the standard
+deviation of \(v\) produced by the quoted FIRAS errors and correlations.\par}
+\end{table}
+
+The reason is that the width enters the spectrum only at second order. Near a blackbody,
+the solved variance is a fixed linear combination of the relative errors \(\delta_i\) in
+the three inputs, \(v\approx\sum_i c_i\delta_i\), with \(|c_i|\) between 2 and 31 K\(^2\).
+Rounding errors of 0.02--0.18\% therefore produce variances near \(\pm0.01\) K\(^2\). Even the
+quoted FIRAS errors, \(3\)--\(13\times10^{-5}\) of the intensity, give \(v\) a standard deviation
+of \(4\)--\(13\times10^{-4}\) K\(^2\). One triplet therefore cannot distinguish widths below
+0.02--0.04 K from zero. Noise is as likely to make \(v\) negative as positive, and a negative
+\(v\) has no real solution. That is why so many of the exact solutions in Table 2 do not
+exist.
+
+\section*{How large a spread does FIRAS allow?}
+Fitting a temperature shift, the Galactic template and \(y\) to all 43 channels, using the
+released covariance, gives \(y=(-0.2\pm3.9)\times10^{-6}\). For a narrow distribution
+\(y=\sigma^2/2T^2\), so the one-sided 95\% limit is \(\sigma<0.0096\) K, or
+\(\sigma/T<3.5\times10^{-3}\). Scaling the published distribution in the exact Planck
+integral gives the same limit. The shape of the distribution changes it only modestly. A
+minority component at any temperature from 1 K to 6 K is limited to an rms spread of
+0.009--0.015 K. The foreground model also matters. The limit rises to 0.013 K if the
+Galactic spectrum may also tilt. The FIRAS team's limit, \(|y|<1.5\times10^{-5}\), includes
+their full instrument analysis and corresponds to 0.015 K [1]. All of these are far below
+0.195 K, and below the 0.02--0.04 K noise floor of a single triplet.
+
+\section*{Does the 2023 follow-up fare better?}
+Dhal and Paul repeated the analysis in the same journal, with a Gaussian in place of
+Eq.~(10) and four triplets of adjacent FIRAS channels [5]. They report a monopole
+temperature of \(2.741\pm0.018\) K and again read the spread as a mixture of blackbodies.
+From it they derive \(y=2.157\times10^{-5}\) and \(\mu=1.208\times10^{-4}\), which they call
+``consistent with the prior values'' \(|y|<1.5\times10^{-5}\) and \(|\mu|<9\times10^{-5}\) [5].
+Both values exceed those limits.
+
+Table 3 repeats the inversion with the FIRAS intensities as inputs. Two triplets have no
+real solution, and the other two give 0.18 K and 0.09 K. None gives 0.018 K. The published
+solutions miss their inputs by up to 1.1\%, at channels measured to about 0.02\% or better.
+Adjacent channels also amplify input errors far more than the 2021 triplets do. Here
+\(|c_i|\) is 128--386 K\(^2\), so the quoted FIRAS errors scatter the solved variance by
+0.014--0.047 K\(^2\). The reported variance, \(3.5\times10^{-4}\) K\(^2\), is 40 to 140 times
+smaller. This method cannot measure a spread of 0.018 K.
+
+\begin{table}[htbp]
+{\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Frequencies & Published & Published fit to & Exact solution & Spread of \(v\) from\\
+(GHz) & width (K) & FIRAS inputs (\%) & (K) & FIRAS errors (K\(^2\))\\ \midrule
+340.2, 354.0, 367.5 & 0.018 & \(+0.07\) to \(+0.17\) & none & 0.047\\
+258.6, 272.4, 285.9 & 0.018 & \(+0.92\) to \(+1.12\) & 0.181 & 0.014\\
+108.9, 122.4, 136.2 & 0.013 & \(-0.18\) to \(+0.06\) & none & 0.025\\
+149.7, 163.5, 177.0 & 0.025 & \(-0.39\) to \(-0.15\) & 0.094 & 0.015\\ \bottomrule
+\end{tabular}\par}
+\vspace{3pt}{\small\textbf{Table 3.} The four monopole triplets of Ref.~[5]. The third column uses
+\(h=6.626\times10^{-34}\) J\,s, \(k=1.38\times10^{-23}\) J/K and \(c=3\times10^{8}\) m/s, which
+reproduce the paper's tabulated reconstruction. CODATA values give misses of up to 1.5\%.\par}
+\end{table}
+
+The paper supports its result with a reconstructed spectrum, compared with the FIRAS data
+at ten frequencies, and reports a reduced \(\chi^2\) of 1.55. To every printed digit, the
+tabulated reconstruction equals a single 2.7408 K blackbody multiplied by 0.984, the area of
+the distribution before normalization. A curve of that form carries no information about
+the spread. With the quoted FIRAS errors it gives \(\chi^2=56{,}105\), with misses of up to
+147 errors.
+
+Tested against all 43 channels, the published distribution gives \(\chi^2\) of 1.8 to 2.8
+million, depending on the physical constants assumed, because its mean is 13--16 mK too
+high. With the mean refitted, its width still raises \(\chi^2\) from 49.8 to 93.9. If the
+Galactic spectrum may also tilt, the rise is from 49.8 to 63.7. The spectrum therefore
+disfavours this narrower spread too, by 3.7 to 6.6 standard errors.
+
+The same paper assigns a spread of 0.27 K to the dipole. We do not use the dipole as a
+test. Its measured spectrum [1] shows an excess over a single temperature at its lowest
+frequencies, whose origin is not established. A constant offset describes that excess
+better than a spread of temperatures does. The dipole produced by our motion inherits the
+spectrum of the monopole, so a mixture that wide would also appear in the monopole, where
+it is excluded.
+
+The group's most recent paper reports \(2.729\pm0.0195\) K and describes the shape of the
+temperature distribution [7]. We have read only its abstract. If that width described
+radiation at different temperatures, it would imply \(y\approx2.6\times10^{-5}\), above the
+FIRAS team's limit.
 
 \section*{Calculation and checks}
 We averaged the four temperature curves from Table 2 of Ref.~[3] as specified in its
@@ -88,12 +233,34 @@ Fixsen et al.~[1]. With six parameters free, \(\chi^2\) falls to 41.02 for a sin
 temperature and 14,439 for the mixture. These are fits to the released spectrum after
 foreground removal. A full recalibration would require the underlying instrument data.
 
-The 2021 paper also calls its width an uncertainty. Uncertainty about a single
-temperature does not physically mix radiation. Our test addresses the authors' use of
-the width to predict a spectral distortion. Later papers revised the inferred spread
-and the uncertainty on the mean [5,6].
+To re-solve the inversion we evaluated Eqs.~(6), (7) and (10) of Ref.~[3] with 6000-point
+Gauss--Legendre quadrature, converting Table 3 intensities with its Eq.~(13). Each
+Gaussian solution was checked against Eq.~(10) directly, and the two agree to
+\(10^{-12}\). The FIRAS noise column uses the released errors and correlations at the
+input channels. For Ref.~[5] we used the released FIRAS spectrum at its triplet channels
+and the same solver. The numbers in Tables 1--3 and the limits above were also recomputed
+with separately written code.
 
-{\small \textbf{Reproduction.} The accompanying archive contains the data, figure code and two implementations of the fits.}
+The 2021 paper quotes the FIRAS limits, states that FIRAS is ``not sensitive enough to
+detect the distortions beyond the \(10^{-5}\) order'' and concludes that ``more precise
+datasets are required to study these distortions'' [3]. A distortion of order \(10^{-3}\)
+is well within the reach of FIRAS, and the measured spectrum excludes it. The paper also
+calls its width ``the uncertainty in temperature''. Uncertainty about a single temperature
+does not physically mix radiation, and our spectral test does not apply to that reading.
+Table 2 shows, however, that the inversion does not yield a width of 0.195 K under
+either reading. The group's own later FIRAS analysis finds \(y\) consistent with zero, with
+a 68\% uncertainty of \(2.8\times10^{-6}\) [6].
+
+\section*{Conclusion}
+The 0.195 K spread is not a property of the FIRAS data. The measured spectrum excludes it
+as a mixture of blackbodies. The inversion returns zero width for an exact blackbody, and
+neither the published inputs nor the FIRAS data reproduce the published width. The 0.018 K
+spread of the 2023 follow-up is not what its equations give, and it lies far below what
+its method can resolve. A narrow spread in the monopole temperature must be below
+0.010--0.015 K, which a three-frequency inversion cannot measure.
+
+{\small \textbf{Reproduction.} The accompanying archive contains the data, figure code, two
+implementations of the spectral fits and re-solutions of both published inversions.}
 
 {\small
 \textbf{References}\par
@@ -103,5 +270,6 @@ and the uncertainty on the mean [5,6].
 [3] Konar, Bose \& Paul, \href{https://doi.org/10.1038/s41598-020-80195-3}{Sci.\ Rep.\ 11, 1008 (2021)}. \quad
 [4] NASA LAMBDA, \href{https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html}{FIRAS monopole spectrum}.\par
 [5] Dhal \& Paul, \href{https://doi.org/10.1038/s41598-023-30414-4}{Sci.\ Rep.\ 13, 3316 (2023)}. \quad
-[6] Pushp et al., \href{https://doi.org/10.1007/s10686-026-10078-4}{Exp.\ Astron.\ 62, 18 (2026)}.\par}
+[6] Dhal, Konar \& Paul, \href{https://doi.org/10.1007/s10686-025-10035-7}{Exp.\ Astron.\ 60, 24 (2025)}.\par
+[7] Pushp et al., \href{https://doi.org/10.1007/s10686-026-10078-4}{Exp.\ Astron.\ 62, 18 (2026)}.\par}
 \end{document}
