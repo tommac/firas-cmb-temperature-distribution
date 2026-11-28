@@ -4,6 +4,8 @@
 
 [Read the paper (PDF)](output/pdf/firas-inversion.pdf)
 
+Archived on Zenodo: [10.5281/zenodo.24637048](https://doi.org/10.5281/zenodo.24637048) (version 1.1.0). All versions: [10.5281/zenodo.24637047](https://doi.org/10.5281/zenodo.24637047).
+
 Konar, Bose and Paul (2021) inverted COBE/FIRAS intensities at five wavelengths. They reported a 0.195 K spread in the temperature of the cosmic microwave background, which they read as a mixture of blackbodies. Dhal and Paul (2023) repeated the method and reported 0.018 K. This paper tests both.
 
 1. **The data exclude the 2021 mixture.** At the 38 FIRAS wavelengths not used in the inversion, the mixture predicts 0.71% too little radiation near the spectral peak, where the quoted error is 0.0047%. Its χ² is 371,205, against 43.93 for a single 2.725 K blackbody.
