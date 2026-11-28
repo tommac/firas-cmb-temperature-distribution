@@ -1,0 +1,42 @@
+{
+  "title": "Reported temperature spreads in the cosmic microwave background are not in the COBE/FIRAS data",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.1.0",
+  "creators": [
+    {
+      "name": "Maciejewski, Tom",
+      "orcid": "0009-0004-5702-5302"
+    }
+  ],
+  "description": "<p>The cosmic microwave background is the heat left over from the early universe. NASA's COBE satellite measured its spectrum at 43 frequencies with the FIRAS instrument, and a single temperature of 2.725 K fits it. Konar, Bose &amp; Paul (Sci. Rep. 11, 1008, 2021) used five of those frequencies to infer a spread of temperatures with a standard deviation of 0.195 K, and interpreted it as radiation mixed from different temperatures. Dhal &amp; Paul (Sci. Rep. 13, 3316, 2023) repeated the method and reported 0.018 K. This preprint tests both results.</p><p><strong>Findings.</strong> At the 38 FIRAS frequencies the 2021 calculation did not use, the proposed mixture misses the data by a median of 104 measurement errors, against 0.7 for a single temperature (chi-squared of 371,205 against 43.93). The published 2021 solutions miss their own input intensities by 0.8&ndash;2.1%. Solved exactly, the same equations give no spread for an exact blackbody, and they do not give the published spread from the published inputs or from the FIRAS data. The 2023 paper's equations do not give its reported spread either, its triplets of adjacent channels cannot resolve spreads below about 0.1 K, and the distortions it derives exceed the limits it cites. The full FIRAS spectrum limits a narrow spread of temperatures to below 0.010&ndash;0.015 K at 95% confidence, depending on how foregrounds and systematic errors are treated.</p><p><strong>Contents.</strong> The paper is <code>output/pdf/firas-inversion.pdf</code>, with its LaTeX source in <code>paper/</code>. <code>research/firas-mixtures/</code> holds the FIRAS monopole spectrum (NASA LAMBDA), the FIRAS dipole table of Fixsen et al. (1996), the Python scripts that reproduce every number, and a reproduction guide.</p>",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "cosmic microwave background",
+    "COBE/FIRAS",
+    "CMB spectral distortions",
+    "Compton y distortion",
+    "blackbody radiation inversion",
+    "CMB monopole temperature"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1038/s41598-020-80195-3",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1038/s41598-023-30414-4",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1086/178173",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ]
+}
