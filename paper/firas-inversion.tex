@@ -14,7 +14,7 @@
 microwave background are not in the COBE/FIRAS data\par}
 \vspace{5pt}
 {\large Tom Maciejewski\par}
-{\small Preprint v1.1 \(\,\cdot\,\) 28 November 2026}
+{\small Preprint v1.2 \(\,\cdot\,\) 1 December 2026}
 \end{center}
 
 \textbf{Abstract.}
@@ -170,7 +170,7 @@ Table 3 repeats the inversion with the FIRAS intensities as inputs. Two triplets
 real solution, and the other two give 0.18 K and 0.09 K. None gives 0.018 K. The published
 solutions miss their inputs by up to 1.1\%, at channels measured to about 0.02\% or better.
 Adjacent channels also amplify input errors far more than the 2021 triplets do. Here
-\(|c_i|\) is 128--386 K\(^2\), so the quoted FIRAS errors scatter the solved variance by
+\(|c_i|\) is 128--387 K\(^2\), so the quoted FIRAS errors scatter the solved variance by
 0.014--0.047 K\(^2\). The reported variance, \(3.5\times10^{-4}\) K\(^2\), is 40 to 140 times
 smaller. This method cannot measure a spread of 0.018 K.
 
@@ -186,7 +186,7 @@ Frequencies & Published & Published fit to & Exact solution & Spread of \(v\) fr
 \end{tabular}\par}
 \vspace{3pt}{\small\textbf{Table 3.} The four monopole triplets of Ref.~[5]. The third column uses
 \(h=6.626\times10^{-34}\) J\,s, \(k=1.38\times10^{-23}\) J/K and \(c=3\times10^{8}\) m/s, which
-reproduce the paper's tabulated reconstruction. CODATA values give misses of up to 1.5\%.\par}
+reproduce the paper's tabulated reconstruction. CODATA values give misses of up to 1.5\% at the printed frequencies and 1.6\% at the released channel frequencies.\par}
 \end{table}
 
 The paper supports its result with a reconstructed spectrum, compared with the FIRAS data
@@ -202,12 +202,17 @@ high. With the mean refitted, its width still raises \(\chi^2\) from 49.8 to 93.
 Galactic spectrum may also tilt, the rise is from 49.8 to 63.7. The spectrum therefore
 disfavours this narrower spread too, by 3.7 to 6.6 standard errors.
 
-The same paper assigns a spread of 0.27 K to the dipole. We do not use the dipole as a
-test. Its measured spectrum [1] shows an excess over a single temperature at its lowest
-frequencies, whose origin is not established. A constant offset describes that excess
-better than a spread of temperatures does. The dipole produced by our motion inherits the
-spectrum of the monopole, so a mixture that wide would also appear in the monopole, where
-it is excluded.
+The same paper assigns a spread of 0.27 K to the dipole. Its dipole integral, Eq.~(17),
+weights \(\partial B_\nu/\partial T\) by a fixed amplitude \(T_{\mathrm{amp}}\) rather than
+by \(\beta T\), omitting the factor \(T/\bar T\) required by a Doppler boost; restoring that
+factor worsens its 43-channel \(\chi^2\) from 366 to 714, while its Table 4 ``reconstructed''
+dipole is again a single-temperature curve near 2.722 K. We do not use the measured dipole
+[1] as a test of mixing. Over half of its single-temperature \(\chi^2\) (61 of 118) comes from
+positive residuals in the lowest five channels (68--122 GHz), where a steep-spectrum Galactic
+foreground (\(\propto\nu^{-0.8}\)) or a constant offset lowers \(\chi^2\) to 60.5 or 51.7,
+below the 61.9 of a refitted broadened curve. Above all, the dipole produced by our motion
+inherits the spectrum of the monopole, so a mixture that wide would also appear in the
+monopole, where it is excluded.
 
 The group's most recent paper reports \(2.729\pm0.0195\) K and describes the shape of the
 temperature distribution [7]. We have read only its abstract. If that width described

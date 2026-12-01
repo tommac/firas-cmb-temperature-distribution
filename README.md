@@ -1,10 +1,10 @@
 # Reported temperature spreads in the cosmic microwave background are not in the COBE/FIRAS data
 
-**Tom Maciejewski** · Preprint v1.1 · 28 November 2026
+**Tom Maciejewski** · Preprint v1.2 · 1 December 2026
 
 [Read the paper (PDF)](output/pdf/firas-inversion.pdf)
 
-Archived on Zenodo: [10.5281/zenodo.24637048](https://doi.org/10.5281/zenodo.24637048) (version 1.1.0). All versions: [10.5281/zenodo.24637047](https://doi.org/10.5281/zenodo.24637047).
+Archived on Zenodo: [10.5281/zenodo.24637047](https://doi.org/10.5281/zenodo.24637047) (all versions; v1.1.0: [10.5281/zenodo.24637048](https://doi.org/10.5281/zenodo.24637048)).
 
 Konar, Bose and Paul (2021) inverted COBE/FIRAS intensities at five wavelengths. They reported a 0.195 K spread in the temperature of the cosmic microwave background, which they read as a mixture of blackbodies. Dhal and Paul (2023) repeated the method and reported 0.018 K. This paper tests both.
 

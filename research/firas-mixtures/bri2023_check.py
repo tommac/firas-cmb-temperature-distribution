@@ -90,8 +90,11 @@ def main():
         norm, centre, width = gaussian_params(m, n, p)
         comps.append((norm, centre, width))
         miss = g_gauss(norm, centre, width, nu) / target - 1
+        target_ch = sky[idx] * 1e-20 * c**2 / (2 * h * nu_chan[idx]**3)
+        miss_ch = g_gauss(norm, centre, width, nu_chan[idx]) / target_ch - 1
         print(f'   {trip}: channels {np.round(wave[idx], 2)} cm^-1; norm {norm:.4f}, centre {centre:.4f} K, '
-              f'width {width:.4f} K; model / input - 1 = {np.array2string(1e4 * miss, precision=2)} x 1e-4')
+              f'width {width:.4f} K; model / input - 1 = {np.array2string(1e4 * miss, precision=2)} x 1e-4 '
+              f'(at channel freq: {np.array2string(1e4 * miss_ch, precision=2)} x 1e-4)')
         # The same test with the rounded constants implied by the printed frequencies (c = 3e8).
         hr, kr, cr = 6.626e-34, 1.38e-23, 3e8
         temps = centre + np.sqrt(2) * width * HX
@@ -134,7 +137,9 @@ def main():
             status = f'width {width:.4f} K, centre {centre:.4f} K' if r < 1e-10 and width > 1e-4 else \
                 (f'zero width, centre {centre:.5f} K' if r < 1e-10 else f'no real width (v < 0), residual {r:.0e}')
             print(f'   {trip} {label}: linear v {v:+.2e} K^2 -> {status}')
-        print(f'   {trip}: |c| = {np.array2string(abs(coef), precision=0)} K^2, '
+        coef_ch = coefficients(nu_chan[idx])
+        print(f'   {trip}: |c| = {np.array2string(abs(coef), precision=1)} K^2 '
+              f'(channel freq: {np.array2string(abs(coef_ch), precision=1)} K^2), '
               f'FIRAS-noise sd(v) = {np.sqrt(coef @ rel @ coef):.1e} K^2 (sqrt {np.sqrt(np.sqrt(coef @ rel @ coef)):.3f} K)')
 
     print('3. The published distribution against all 43 FIRAS channels')
@@ -238,20 +243,28 @@ def main():
         temps = dmean + shift + scale * (grid - dmean)
         return (dbdt(np.atleast_1d(nu)[:, None], temps[None, :]) * alpha[None, :]) @ gw
 
-    worst_rec, worst_pred = 0.0, 0.0
+    def spread_kinematic(shift=0.0, nu=nu_chan):
+        # True kinematic boost weights each blackbody component by beta * T, i.e. T / T_mean.
+        temps = dmean + shift + (grid - dmean)
+        weights_kin = alpha * temps / (dmean + shift)
+        return (dbdt(np.atleast_1d(nu)[:, None], temps[None, :]) * weights_kin[None, :]) @ gw
+
+    worst_rec, worst_rec_chan, worst_pred = 0.0, 0.0, 0.0
     for f10, orig, rec in TABLE4:
         i = int(np.argmin(abs(wave * 3 - f10)))
         assert abs(dmeas[i] - 100 * orig) < 0.51  # Table 4 "original" = Fixsen Table 3 measurement
-        # Their tabulated values are evaluated at the printed frequencies.
+        # Compare at both printed frequencies (c = 3e8) and released FIRAS channel frequencies.
         doppler = t_amp * dbdt(f10 * 1e10, T0) / 100
+        doppler_chan = t_amp * dbdt(nu_chan[i], T0) / 100
         pred = t_amp * spread(nu=f10 * 1e10)[0] / 100
         worst_rec = max(worst_rec, abs(rec / doppler - 1))
+        worst_rec_chan = max(worst_rec_chan, abs(rec / doppler_chan - 1))
         worst_pred = max(worst_pred, abs(pred / rec - 1))
         print(f'   {f10:6.2f} x 1e10 Hz: measured {orig:5.2f} +/- {dunc[i] / 100:4.2f}; Table 4 reconstruction {rec:5.2f}; '
-              f'from the Table 3 distribution {pred:5.2f}; single-temperature Doppler {doppler:5.2f}')
-    print(f'   Table 4 reconstruction is within {100 * worst_rec:.2f}% of a single-temperature Doppler dipole; '
-          f'the Table 3 distribution predicts up to {100 * worst_pred:.0f}% more')
-    assert worst_rec < 0.01 and worst_pred > 0.25
+              f'from the Table 3 distribution {pred:5.2f}; single-T Doppler {doppler:5.2f} (channel freq {doppler_chan:5.2f})')
+    print(f'   Table 4 reconstruction is within {100 * worst_rec:.2f}% of single-T Doppler (2.725 K) at printed frequencies '
+          f'({100 * worst_rec_chan:.2f}% at released channel frequencies); Table 3 distribution predicts up to {100 * worst_pred:.0f}% more')
+    assert worst_rec < 0.01 and worst_rec_chan < 0.015 and worst_pred > 0.25
     hr, kr, cr = 6.626e-34, 1.38e-23, 3e8
     worst = 0.0
     for f10, _, rec in TABLE4:
@@ -271,10 +284,14 @@ def main():
     chi_fixed = chi_amp(dbdt(nu_chan, T0))[0]
     free = minimize_scalar(lambda t: chi_amp(dbdt(nu_chan, t))[0], bounds=(2.5, 3.0), method='bounded')
     chi_pub = chi_amp(spread())[0]
+    chi_pub_kin = chi_amp(spread_kinematic())[0]
     refit = minimize_scalar(lambda sft: chi_amp(spread(sft))[0], bounds=(-0.5, 0.5), method='bounded')
+    refit_kin = minimize_scalar(lambda sft: chi_amp(spread_kinematic(sft))[0], bounds=(-0.5, 0.5), method='bounded')
     print(f'   chi2 on the 43 measured dipole channels (diagonal errors, amplitude free): single temperature '
           f'2.725 K {chi_fixed:.1f}; temperature fitted {free.fun:.1f} at {free.x:.4f} K; published distribution '
-          f'{chi_pub:.1f}; distribution with mean refitted {refit.fun:.1f} at {dmean + refit.x:.4f} K')
+          f'{chi_pub:.1f} (with kinematic T/T_mean factor: {chi_pub_kin:.1f}); distribution with mean refitted '
+          f'{refit.fun:.1f} at {dmean + refit.x:.4f} K (kinematic: {refit_kin.fun:.1f} at {dmean + refit_kin.x:.4f} K)')
+    assert chi_pub_kin > 700
     dchol = cholesky(toeplitz(CORRELATION) * np.outer(dunc, dunc), lower=True)
 
     def chi_cov(shape):
@@ -290,14 +307,38 @@ def main():
     b1 = dbdt(nu_chan, T0)
     b2 = (dbdt(nu_chan, T0 + e) - dbdt(nu_chan, T0 - e)) / (2 * e)
     b3 = (dbdt(nu_chan, T0 + e) - 2 * b1 + dbdt(nu_chan, T0 - e)) / e**2
-    for label, cols in [('temperature free', [b1, b2, 0.5 * b3]), ('temperature fixed at 2.725 K', [b1, 0.5 * b3])]:
-        design = np.column_stack(cols) / dunc[:, None]
-        par = np.linalg.lstsq(design, dmeas / dunc, rcond=None)[0]
-        cov_p = np.linalg.inv(design.T @ design)
-        v, sv = par[-1] / par[0], np.sqrt(cov_p[-1, -1]) / par[0]
-        print(f'   linear variance fit, {label}: v = {v:+.4f} +/- {sv:.4f} K^2')
+    # Linear fit with temperature free: par = [A, A*dT, A*(v + dT^2)]
+    design3 = np.column_stack([b1, b2, 0.5 * b3]) / dunc[:, None]
+    par3 = np.linalg.lstsq(design3, dmeas / dunc, rcond=None)[0]
+    cov3 = np.linalg.inv(design3.T @ design3)
+    m2 = par3[2] / par3[0]
+    j_m2 = np.array([-par3[2] / par3[0]**2, 0.0, 1.0 / par3[0]])
+    s_m2 = float(np.sqrt(j_m2 @ cov3 @ j_m2))
+    v_cen = m2 - (par3[1] / par3[0])**2
+    j_vcen = np.array([-par3[2] / par3[0]**2 + 2 * par3[1]**2 / par3[0]**3,
+                       -2 * par3[1] / par3[0]**2, 1.0 / par3[0]])
+    s_vcen = float(np.sqrt(j_vcen @ cov3 @ j_vcen))
+    print(f'   linear variance fit, temperature free: central v = {v_cen:+.4f} +/- {s_vcen:.4f} K^2 '
+          f'(uncentred v + dT^2 about 2.725 K = {m2:+.4f} +/- {s_m2:.4f} K^2)')
+    design2 = np.column_stack([b1, 0.5 * b3]) / dunc[:, None]
+    par2 = np.linalg.lstsq(design2, dmeas / dunc, rcond=None)[0]
+    cov2 = np.linalg.inv(design2.T @ design2)
+    j2 = np.array([-par2[1] / par2[0]**2, 1.0 / par2[0]])
+    print(f'   linear variance fit, temperature fixed at 2.725 K: v = {par2[1] / par2[0]:+.4f} +/- {np.sqrt(j2 @ cov2 @ j2):.4f} K^2')
     assert chi_pub > chi_fixed > free.fun > refit.fun
-    # A constant offset describes the dipole table better than a broadened shape.
+    # Low-frequency excess: lowest 5 channels (68-122 GHz), synchrotron/free-free power law, and constant offset.
+    hi = wave >= 4.5
+    free_hi = minimize_scalar(lambda t: float(np.sum(((dmeas[hi] - ((dbdt(nu_chan[hi], t) / dunc[hi]**2) @ dmeas[hi] /
+                              ((dbdt(nu_chan[hi], t) / dunc[hi]**2) @ dbdt(nu_chan[hi], t))) * dbdt(nu_chan[hi], t)) / dunc[hi])**2)),
+                              bounds=(2.5, 3.0), method='bounded')
+    print(f'   excluding lowest 5 channels (38 channels >= 4.54 cm^-1): single-T chi2 = {free_hi.fun:.1f} at {free_hi.x:.4f} K')
+    for fg_label, fg_cols in [('2.725 K + synchrotron/free-free (nu^-0.8)', [b1, wave**(-0.8)]),
+                              ('2.725 K + nu^-0.8 + Galactic dust', [b1, wave**(-0.8), gal])]:
+        dfg = np.column_stack(fg_cols) / dunc[:, None]
+        pfg = np.linalg.lstsq(dfg, dmeas / dunc, rcond=None)[0]
+        chi_fg = float(np.sum((dmeas / dunc - dfg @ pfg)**2))
+        print(f'   fit with {fg_label}: chi2 = {chi_fg:.1f}')
+        assert chi_fg < refit.fun
     offset_chi = None
     for label, cols in [('temperature and a constant offset', [b1, b2, np.ones_like(b1)]),
                         ('temperature, offset and variance', [b1, b2, np.ones_like(b1), 0.5 * b3])]:
